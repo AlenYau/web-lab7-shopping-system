@@ -1,0 +1,3 @@
+<%@ page contentType="text/html;charset=UTF-8" import="java.util.*,vo.Book" %>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>图书列表</title><link rel="stylesheet" href="<%=request.getContextPath()%>/style.css"></head><body><main><h1>图书列表</h1><p>选择图书并加入购物车</p><table><tr><th>编号</th><th>书名</th><th>作者</th><th>单价</th><th>操作</th></tr>
+<% for(Book b:(List<Book>)request.getAttribute("books")){ %><tr><td><%=b.getId()%></td><td><%=b.getTitle()%></td><td><%=b.getAuthor()%></td><td>¥<%=b.getPrice()%></td><td><a href="<%=request.getContextPath()%>/buy?id=<%=b.getId()%>">购买</a></td></tr><% } %></table><p><a href="<%=request.getContextPath()%>/cart">查看购物车</a></p></main></body></html>
